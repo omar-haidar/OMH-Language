@@ -1,6 +1,6 @@
 #Simple programming language by omar haidar
 #Author : OMAR HAIDAR
-#Repository
+#Repository : https://github.com/omar-haidar/OMH-Language
 
 #var
 var x:int=1
