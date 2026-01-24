@@ -15,7 +15,7 @@ public class CompletionItem {
 		this(title,null,title,CompletionKind.KEYWORD);
 	}
 	public CompletionItem(String title,CompletionKind kind) {
-		this(title,null,null,kind);
+		this(title,null,title,kind);
 	}
 	public CompletionItem(String title, String description, String commitText, CompletionKind kind) {
 		this.title = title;
