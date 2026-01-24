@@ -1,0 +1,14 @@
+#Simple programming language by omar haidar
+#Author : OMAR HAIDAR
+#Repository
+
+#var
+var x:int=1
+var y:int=2
+#val
+val checked:bool=true
+val z:double=3
+#print
+result:double= ((x + y)/z)
+println(result)
+printMoj3s()

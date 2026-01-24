@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:orientation="vertical"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<ScrollView
+		android:fillViewport="true"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
+
+		<HorizontalScrollView
+			android:fillViewport="true"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+
+			<LinearLayout
+				android:orientation="vertical"
+				android:padding="16dp"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent">
+
+				<TextView
+					android:textSize="18dp"
+					android:gravity="left"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:id="@+id/editor"
+					android:textAppearance="?android:attr/textAppearanceLarge"/>
+
+			</LinearLayout>
+
+		</HorizontalScrollView>
+
+	</ScrollView>
+
+</LinearLayout>
+

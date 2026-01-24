@@ -1,0 +1,29 @@
+plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 33
+    buildToolsVersion "33.0.3"
+
+    defaultConfig {
+        applicationId "dev.omar.codeeditor"
+        minSdkVersion 21
+        targetSdkVersion 33
+        versionCode 39
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+	api project(':language')
+	implementation 'org.antlr:antlr4-runtime:4.9.3'
+	implementation 'io.github.rosemoe.sora-editor:editor:0.12.0'
+	implementation 'androidx.databinding:viewbinding:8.7.3'
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+}

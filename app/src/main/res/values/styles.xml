@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<attr name="colorSurface" format="reference|color"/>
+	
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
+		<item name="colorSurface">#FAFAFA</item>
+        <item name="android:colorPrimary">#303030</item>
+        <item name="android:colorPrimaryDark">#303030</item>
+        <item name="android:colorAccent">#FF447DC8</item>
+        <item name="android:navigationBarColor">?colorSurface</item>
+		<item name="android:windowBackground">?colorSurface</item>
+	</style>
+</resources>
