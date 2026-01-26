@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<attr name="colorSurface" format="reference|color"/>
-	
+	<attr name="colorOnSurface" format="reference|color"/>
+	<attr name="colorSurfaceVariant" format="reference|color"/>
+		
+	<attr name="colorSecondary" format="reference|color"/>
+		
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
-		<item name="colorSurface">#FAFAFA</item>
+		<item name="colorSurface">#FFFDFBFF</item>
+		<item name="colorOnSurface">#FF1A1C1E</item>
+		<item name="colorSurfaceVariant">#FFE0E2EC</item>
+		<item name="colorSecondary">#FF555F71</item>
+		
         <item name="android:colorPrimary">#303030</item>
         <item name="android:colorPrimaryDark">#303030</item>
         <item name="android:colorAccent">#FF447DC8</item>

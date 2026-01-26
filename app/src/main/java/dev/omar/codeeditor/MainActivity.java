@@ -29,6 +29,8 @@ import dev.omar.codeeditor.interpreter.diagnostic.Diagnostic;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticRegion;
 import dev.omar.codeeditor.interpreter.OMHSyntaxErrorListener;
 import io.github.rosemoe.sora.widget.DirectAccessProps;
+import dev.omar.codeeditor.editor.DataContext;
+import dev.omar.codeeditor.interpreter.OMHCompiler;
 
 public class MainActivity extends Activity {
     private ActivityMainBinding binding;
@@ -59,18 +61,11 @@ public class MainActivity extends Activity {
 		binding.editor.subscribeEvent(ContentChangeEvent.class, new EventReceiver<ContentChangeEvent>(){
 				@Override
 				public void onReceive(ContentChangeEvent event, Unsubscribe unsubscribe) {
-					dc.reset();
-					CharStream charStream = CharStreams.fromString(event.getEditor().getText().toString());
-					OMHLexer lexer = new OMHLexer(charStream);
-					CommonTokenStream tokens = new CommonTokenStream(lexer);
-
-					// Parse the input
-					OMHParser parser = new OMHParser(tokens);
-					parser.removeErrorListeners();
 					
-					ParseTree tree = parser.program();
+					dc.reset();
+					ParseTree tree = OMHCompiler.compile(event.getEditor().getText().toString());
 					OMHAnalyzer analyzer = new OMHAnalyzer();
-					parser.addErrorListener(new OMHSyntaxErrorListener(analyzer));
+					
 					analyzer.setReporter(new OMHAnalyzer.DiagnosticReporter(){
 							@Override
 							public void report(Diagnostic d) {
@@ -98,18 +93,6 @@ public class MainActivity extends Activity {
 			});
 		
 		
-	}
-
-
-
-	private void toast(final CharSequence msg) {
-		runOnUiThread(new Runnable(){
-
-				@Override
-				public void run() {
-					Toast.makeText(MainActivity.this, msg, 1).show();
-				}
-			});
 	}
 
 	private String getCode() {

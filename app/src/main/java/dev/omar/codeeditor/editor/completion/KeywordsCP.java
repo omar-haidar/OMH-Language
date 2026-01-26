@@ -1,10 +1,17 @@
 package dev.omar.codeeditor.editor.completion;
+import org.antlr.v4.runtime.tree.ParseTree;
 
 public class KeywordsCP extends AbstractCompletionProvider {
 
 	@Override
-	public CompletionList provideCompletionList() {
-		CompletionList list = super.provideCompletionList();
+	public boolean accept(ParseTree tree) {
+		return true;
+	}
+
+
+	@Override
+	public CompletionList provideCompletionList(ParseTree tree) {
+		CompletionList list = super.provideCompletionList(tree);
 		list.addItem(new CompletionItem("true",CompletionKind.KEYWORD));
 		list.addItem(new CompletionItem("false",CompletionKind.KEYWORD));
 		list.addItem(new CompletionItem("int",CompletionKind.KEYWORD));

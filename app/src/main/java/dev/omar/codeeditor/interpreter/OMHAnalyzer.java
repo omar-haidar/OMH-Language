@@ -14,14 +14,28 @@ import org.antlr.v4.runtime.tree.ErrorNode;
 import dev.omar.codeeditor.editor.SymbolTable;
 import dev.omar.codeeditor.editor.DataContext;
 import omh.lang.lexer.OMHParser.PrintMoj3sStmtContext;
+import java.util.Arrays;
 
 // غيرنا Void إلى Object لنتمكن من إرجاع أنواع البيانات من التعبيرات
 public class OMHAnalyzer extends OMHBaseVisitor<Object> {
 
     private final List<Diagnostic> diagnostics = new ArrayList<>();
-    private final Set<String> definedVariables = new HashSet<>();
-    private final Set<String> immutableVariables = new HashSet<>();
+    public final Set<String> definedVariables = new HashSet<>();
+    public final Set<String> immutableVariables = new HashSet<>();
+	public final Set<Variable> vars = new HashSet<>();
+	
+	public class Variable {
+		public String name,type;
+		public boolean isMutable;
 
+		public Variable(String name, String type, boolean isMutable) {
+			this.name = name;
+			this.type = type;
+			this.isMutable = isMutable;
+		}
+	}
+	
+	
     // خريطة لتخزين نوع كل متغير تم تعريفه
     private final Map<String, String> variableTypes = new HashMap<>();
 
@@ -45,10 +59,11 @@ public class OMHAnalyzer extends OMHBaseVisitor<Object> {
         if (reporter != null) {
             reporter.report(d);
         }
-		
+
     }
 
     public void clear() {
+		vars.clear();
         diagnostics.clear();
         definedVariables.clear();
         immutableVariables.clear();
@@ -61,12 +76,17 @@ public class OMHAnalyzer extends OMHBaseVisitor<Object> {
     public Object visitDeclStmt(OMHParser.DeclStmtContext ctx) {
         if (ctx.varDecl() != null) {
             OMHParser.VarDeclContext varCtx = ctx.varDecl();
-			
-            String id = varCtx.ID().getText();
-            String declaredType = varCtx.type().getText();
+
+            String id = varCtx.ID().getSymbol().getText();
+            String declaredType = varCtx.type().getStart().getText();
             Token idToken = varCtx.ID().getSymbol();
-			
-			
+			if (declaredType != null && !Arrays.asList(DATA_TYPES).contains(declaredType)) {
+				report("Not supported data type '" + declaredType + "'",
+					   varCtx.type().getStart().getLine(), varCtx.type().getStart().getCharPositionInLine(),
+					   varCtx.type().getStart().getStartIndex(),
+					   varCtx.type().getStart().getStopIndex());
+			}
+
             if (definedVariables.contains(id)) {
                 report("Variable '" + id + "' is already defined.", 
                        idToken.getLine(), idToken.getCharPositionInLine(),
@@ -92,6 +112,7 @@ public class OMHAnalyzer extends OMHBaseVisitor<Object> {
 
                     // نسجل المتغير حتى لو القيمة بها خطأ نوع، لتجنب أخطاء "غير معرف" لاحقاً
                     definedVariables.add(id);
+					vars.add(new Variable(id,declaredType,varCtx.kind != null && varCtx.kind.getType() == OMHParser.VAL));
                     variableTypes.put(id, declaredType);
                     if (varCtx.kind != null && varCtx.kind.getType() == OMHParser.VAL) {
                         immutableVariables.add(id);
@@ -144,7 +165,7 @@ public class OMHAnalyzer extends OMHBaseVisitor<Object> {
 
 
     // --- استنتاج الأنواع من التعبيرات ---
-
+	private final String[] DATA_TYPES = {"int","double","bool","string"};
     @Override
     public Object visitIntExpr(OMHParser.IntExprContext ctx) {
         return "int";
@@ -193,15 +214,25 @@ public class OMHAnalyzer extends OMHBaseVisitor<Object> {
 
     @Override
     public Object visitPrintStmt(OMHParser.PrintStmtContext ctx) {
-        // التحقق من وجود القوسين والتعبير بداخلهما
+        Token token = ctx.getStart();
         if (ctx.expression() == null) {
-            Token token = ctx.getStart();
+
             report("Error: println() requires an argument to print.", 
                    token.getLine(), token.getCharPositionInLine(),
                    ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex());
-        } else {
+        } else if (ctx.LPAREN() == null) {
+			report("Error: '(' expected.", 
+				   token.getLine(), token.getCharPositionInLine(),
+				   ctx.getStart().getStartIndex(), ctx.getStart().getStopIndex() + 2);
+        } else if (ctx.RPAREN() == null) {
+			Token LPAREN = ctx.LPAREN().getSymbol();
+			report("Error: ')' expected.", 
+				   LPAREN.getLine(), LPAREN.getCharPositionInLine(),
+				   LPAREN.getStartIndex(), LPAREN.getStopIndex() + 2);
+
+		} else {
 			visit(ctx.expression());
-            
+
         }
         return null;
     }
@@ -212,17 +243,19 @@ public class OMHAnalyzer extends OMHBaseVisitor<Object> {
             Token token = ctx.getStart();
             report("Error: '(' expected.", 
                    token.getLine(), token.getCharPositionInLine(),
-                   ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex()+2);
-        } else if(ctx.RPAREN() == null){
+                   ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex() + 2);
+        } else if (ctx.RPAREN() == null) {
 			Token token = ctx.LPAREN().getSymbol();
             report("Error: ')' expected.", 
                    token.getLine(), token.getCharPositionInLine(),
-                   ctx.LPAREN().getSymbol().getStartIndex(), ctx.LPAREN().getSymbol().getStopIndex()+2);
+                   ctx.LPAREN().getSymbol().getStartIndex(), ctx.LPAREN().getSymbol().getStopIndex() + 2);
+		} else {
+
 		}
 		return null;
 	}
-	
-	
+
+
 
     // --- دوال مساعدة ---
 

@@ -1,12 +1,14 @@
 package dev.omar.codeeditor.editor.completion;
-import io.github.rosemoe.sora.lang.completion.CompletionPublisher;
-import java.util.List;
-import java.util.LinkedList;
-import io.github.rosemoe.sora.lang.completion.SimpleCompletionItem;
-import android.graphics.drawable.Drawable;
+
+
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import dev.omar.codeeditor.R;
 import dev.omar.codeeditor.editor.EditorCompletionItem;
+import io.github.rosemoe.sora.lang.completion.CompletionPublisher;
+import java.util.LinkedList;
+import java.util.List;
+import org.antlr.v4.runtime.tree.ParseTree;
 
 public final class CompletionEngine {
     
@@ -20,18 +22,22 @@ public final class CompletionEngine {
 	
 	private CompletionEngine(){
 		registerProvider(new KeywordsCP());
-		registerProvider(new IdentifierCP());
 		registerProvider(new VarDeclCP());
+		registerProvider(new IdentifierCP());
+		
 	}
 	
-	public void complete(Context c,String prefix,CompletionPublisher publisher){
+	public void complete(Context c,ParseTree tree,String prefix,CompletionPublisher publisher){
 		for(CompletionProvider provider : providers){
-			CompletionList list = provider.provideCompletionList();
+			if(!provider.accept(tree))continue;
+			CompletionList list = provider.provideCompletionList(tree);
+			list.sort();
 			for(CompletionItem item : list.getItems()){
 				if(item.title.toLowerCase().startsWith(prefix.toLowerCase())){
 					publisher.addItem(wrap(c,prefix,item));
 				}
 			}
+			
 			
 		}
 	}
@@ -42,7 +48,7 @@ public final class CompletionEngine {
 	
 	private Drawable getIcon(Context context,CompletionKind kind){
 		switch(kind){
-			case KEYWORD:return context.getDrawable(R.drawable.ic_function_variant);
+			case KEYWORD:return context.getDrawable(R.drawable.box_pink);
 			case FUNCTION:return context.getDrawable(R.drawable.box_light_red);
 			case VARIABLE:return context.getDrawable(R.drawable.box_light_blue);
 			default:return context.getDrawable(R.drawable.ic_function_variant);

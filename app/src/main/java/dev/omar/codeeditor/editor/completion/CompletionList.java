@@ -15,6 +15,7 @@ public class CompletionList {
 	public void addItem(CompletionItem item) {
 		if (item != null) {
 			items.add(item);
+		
 		}
 	}
 
@@ -45,6 +46,10 @@ public class CompletionList {
 			}
 		}
 		return result;
+	}
+	
+	public void sort(){
+		Collections.sort(items);
 	}
 
     public static CompletionList empty() {

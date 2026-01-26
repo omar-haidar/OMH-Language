@@ -11,7 +11,7 @@ public final class ThemeUtils {
 
     public static EditorColorScheme getEditorScheme(Context context) {
 		if (context != null) {
-			return context.getResources().getBoolean(R.bool.isLightTheme) ? new SchemeEclipse() : new SchemeDarcula();
+			return context.getResources().getBoolean(R.bool.isLightTheme) ? new SchemeGitHub() : new SchemeDarcula();
 		}
 		return new SchemeEclipse();
 	}

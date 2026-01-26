@@ -10,6 +10,13 @@ import io.github.rosemoe.sora.lang.completion.CompletionPublisher;
 import io.github.rosemoe.sora.text.CharPosition;
 import io.github.rosemoe.sora.text.ContentReference;
 import io.github.rosemoe.sora.widget.CodeEditor;
+import android.widget.Toast;
+import android.os.Handler;
+import android.os.Looper;
+import dev.omar.codeeditor.interpreter.OMHAnalyzer;
+import dev.omar.codeeditor.R;
+import org.antlr.v4.runtime.tree.ParseTree;
+import dev.omar.codeeditor.interpreter.OMHCompiler;
 
 public class OMHLanguage extends EmptyLanguage {
 
@@ -37,8 +44,9 @@ public class OMHLanguage extends EmptyLanguage {
 					return Character.isJavaIdentifierPart(p);
 				}
 			});
-		Context context = editor.getContext();
-		CompletionEngine.get().complete(context,prefix,publisher);
+		final Context context = editor.getContext();
+		ParseTree tree = OMHCompiler.compile(content.getReference().toString());
+		CompletionEngine.get().complete(context,tree,prefix,publisher);
 	}
 
 
