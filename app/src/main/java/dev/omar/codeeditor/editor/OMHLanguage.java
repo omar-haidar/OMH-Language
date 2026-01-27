@@ -46,7 +46,7 @@ public class OMHLanguage extends EmptyLanguage {
 			});
 		final Context context = editor.getContext();
 		ParseTree tree = OMHCompiler.compile(content.getReference().toString());
-		CompletionEngine.get().complete(context,tree,prefix,publisher);
+		CompletionEngine.get().complete(context,tree,position,prefix,publisher);
 	}
 
 

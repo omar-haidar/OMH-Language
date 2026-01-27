@@ -6,47 +6,45 @@ import android.content.res.AssetManager;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.widget.Toast;
 import dev.omar.codeeditor.databinding.ActivityMainBinding;
 import dev.omar.codeeditor.editor.OMHLanguage;
 import dev.omar.codeeditor.interpreter.OMHAnalyzer;
+import dev.omar.codeeditor.interpreter.OMHCompiler;
+import dev.omar.codeeditor.interpreter.diagnostic.Diagnostic;
 import dev.omar.codeeditor.utils.ThemeUtils;
 import io.github.rosemoe.sora.event.ContentChangeEvent;
 import io.github.rosemoe.sora.event.EventReceiver;
 import io.github.rosemoe.sora.event.SelectionChangeEvent;
 import io.github.rosemoe.sora.event.Unsubscribe;
+import io.github.rosemoe.sora.lang.diagnostic.DiagnosticRegion;
+import io.github.rosemoe.sora.lang.diagnostic.DiagnosticsContainer;
+import io.github.rosemoe.sora.widget.DirectAccessProps;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import omh.lang.lexer.OMHLexer;
-import omh.lang.lexer.OMHParser;
-import org.antlr.v4.runtime.CharStream;
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
-import io.github.rosemoe.sora.lang.diagnostic.DiagnosticsContainer;
-import dev.omar.codeeditor.interpreter.diagnostic.Diagnostic;
-import io.github.rosemoe.sora.lang.diagnostic.DiagnosticRegion;
-import dev.omar.codeeditor.interpreter.OMHSyntaxErrorListener;
-import io.github.rosemoe.sora.widget.DirectAccessProps;
-import dev.omar.codeeditor.editor.DataContext;
-import dev.omar.codeeditor.interpreter.OMHCompiler;
 
 public class MainActivity extends Activity {
+	
     private ActivityMainBinding binding;
 	private SharedPreferences sp;
-	DiagnosticsContainer dc = new DiagnosticsContainer();
+	private DiagnosticsContainer dc = new DiagnosticsContainer();
+	
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 		binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        getActionBar().setSubtitle("Created by OMAR");
-		getActionBar().setElevation(0);
-		sp = getSharedPreferences("saved", 0);
+        initialize();
 		initEditor();
 
     }
+	
+	private void initialize(){
+		getActionBar().setSubtitle("Created by OMAR");
+		getActionBar().setElevation(0);
+		sp = getSharedPreferences("saved", 0);
+	}
 
 	private void initEditor() {
 		DirectAccessProps props = binding.editor.getProps();

@@ -73,9 +73,9 @@ public class RunActivity extends Activity {
     }
 
     private void setupUI() {
-        //binding.editor.setEditable(false);
-        redirectSystemOut();
         
+        redirectSystemOut();
+        redirectSystemErr();
 
     }
 

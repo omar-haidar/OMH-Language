@@ -9,6 +9,7 @@ import io.github.rosemoe.sora.lang.completion.CompletionPublisher;
 import java.util.LinkedList;
 import java.util.List;
 import org.antlr.v4.runtime.tree.ParseTree;
+import io.github.rosemoe.sora.text.CharPosition;
 
 public final class CompletionEngine {
     
@@ -27,10 +28,10 @@ public final class CompletionEngine {
 		
 	}
 	
-	public void complete(Context c,ParseTree tree,String prefix,CompletionPublisher publisher){
+	public void complete(Context c,ParseTree tree,CharPosition position,String prefix,CompletionPublisher publisher){
 		for(CompletionProvider provider : providers){
 			if(!provider.accept(tree))continue;
-			CompletionList list = provider.provideCompletionList(tree);
+			CompletionList list = provider.provideCompletionList(tree,position);
 			list.sort();
 			for(CompletionItem item : list.getItems()){
 				if(item.title.toLowerCase().startsWith(prefix.toLowerCase())){

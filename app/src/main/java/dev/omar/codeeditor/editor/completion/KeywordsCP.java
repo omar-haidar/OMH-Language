@@ -1,5 +1,6 @@
 package dev.omar.codeeditor.editor.completion;
 import org.antlr.v4.runtime.tree.ParseTree;
+import io.github.rosemoe.sora.text.CharPosition;
 
 public class KeywordsCP extends AbstractCompletionProvider {
 
@@ -10,8 +11,8 @@ public class KeywordsCP extends AbstractCompletionProvider {
 
 
 	@Override
-	public CompletionList provideCompletionList(ParseTree tree) {
-		CompletionList list = super.provideCompletionList(tree);
+	public CompletionList provideCompletionList(ParseTree tree,CharPosition pos) {
+		CompletionList list = super.provideCompletionList(tree,pos);
 		list.addItem(new CompletionItem("true",CompletionKind.KEYWORD));
 		list.addItem(new CompletionItem("false",CompletionKind.KEYWORD));
 		list.addItem(new CompletionItem("int",CompletionKind.KEYWORD));
