@@ -6,15 +6,15 @@
 		
 	<attr name="colorSecondary" format="reference|color"/>
 		
-    <style name="AppTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
 		<item name="colorSurface">#FFFDFBFF</item>
 		<item name="colorOnSurface">#FF1A1C1E</item>
 		<item name="colorSurfaceVariant">#FFE0E2EC</item>
 		<item name="colorSecondary">#FF555F71</item>
 		
-        <item name="android:colorPrimary">#303030</item>
-        <item name="android:colorPrimaryDark">#303030</item>
-        <item name="android:colorAccent">#FF447DC8</item>
+        <item name="colorPrimary">#303030</item>
+        <item name="colorPrimaryDark">#303030</item>
+        <item name="colorAccent">#FF447DC8</item>
         <item name="android:navigationBarColor">?colorSurface</item>
 		<item name="android:windowBackground">?colorSurface</item>
 	</style>

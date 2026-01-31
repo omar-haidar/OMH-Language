@@ -1,9 +1,9 @@
 package dev.omar.codeeditor;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
 import android.view.Menu;
 import android.view.MenuItem;
 import dev.omar.codeeditor.databinding.ActivityMainBinding;
@@ -24,7 +24,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import org.antlr.v4.runtime.tree.ParseTree;
 
-public class MainActivity extends Activity {
+public class MainActivity extends AppCompatActivity {
 	
     private ActivityMainBinding binding;
 	private SharedPreferences sp;
@@ -41,9 +41,10 @@ public class MainActivity extends Activity {
     }
 	
 	private void initialize(){
-		getActionBar().setSubtitle("Created by OMAR");
-		getActionBar().setElevation(0);
+		getSupportActionBar().setSubtitle("Created by OMAR");
+		getSupportActionBar().setElevation(0);
 		sp = getSharedPreferences("saved", 0);
+		
 	}
 
 	private void initEditor() {

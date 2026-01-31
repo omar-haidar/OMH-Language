@@ -1,6 +1,8 @@
 package dev.omar.codeeditor.editor;
 
+import dev.omar.codeeditor.editor.CodeAnalyzer;
 import io.github.rosemoe.sora.lang.analysis.AsyncIncrementalAnalyzeManager;
+import io.github.rosemoe.sora.lang.analysis.IncrementalAnalyzeManager;
 import io.github.rosemoe.sora.lang.styling.CodeBlock;
 import io.github.rosemoe.sora.lang.styling.Span;
 import io.github.rosemoe.sora.lang.styling.TextStyle;
@@ -14,31 +16,11 @@ import org.antlr.v4.runtime.Token;
 
 
 public class CodeAnalyzer extends AsyncIncrementalAnalyzeManager<CodeAnalyzer.State,Token> {
-
+	
 	private State state = new State();
+	
 	@Override
-	public List<CodeBlock> computeBlocks(Content content, AsyncIncrementalAnalyzeManager<CodeAnalyzer.State, Token>.CodeBlockAnalyzeDelegate asyncIncrementalAnalyzeManager) {
-		return null;
-	}
-
-	@Override
-	public List<Span> generateSpansForLine(LineTokenizeResult<CodeAnalyzer.State, Token> lineTokenizeResult) {
-		return lineTokenizeResult.spans;
-	}
-
-	@Override
-	public CodeAnalyzer.State getInitialState() {
-		return state;
-	}
-
-	@Override
-	public boolean stateEquals(CodeAnalyzer.State s, CodeAnalyzer.State s1) {
-		return s.equals(s1);
-	}
-
-	@Override
-	public LineTokenizeResult<CodeAnalyzer.State, Token> tokenizeLine(CharSequence lineContent, CodeAnalyzer.State s) {
-
+	public IncrementalAnalyzeManager.LineTokenizeResult<CodeAnalyzer.State, Token> tokenizeLine(CharSequence lineContent, CodeAnalyzer.State state, int lineIndex) {
 		List<Span> spans = new ArrayList<>();
 		spans.add(Span.obtain(0, TextStyle.makeStyle(EditorColorScheme.COMMENT)));
 		List<Token> tokens = new ArrayList<>();
@@ -86,20 +68,27 @@ public class CodeAnalyzer extends AsyncIncrementalAnalyzeManager<CodeAnalyzer.St
 				case OMHLexer.PRINT_MOJ3S:
 					spans.add(Span.obtain(token.getStartIndex(), TextStyle.makeStyle(EditorColorScheme.KEYWORD)));
 					break;
-					
+
 				default:
 					spans.add(Span.obtain(token.getStartIndex(), TextStyle.makeStyle(EditorColorScheme.TEXT_NORMAL)));
 					break;
 			}
-
 		}
-
 		return new LineTokenizeResult<State,Token>(getInitialState(), tokens, spans);
+		
 	}
 
+	@Override
+	public List<CodeBlock> computeBlocks(Content content, AsyncIncrementalAnalyzeManager<CodeAnalyzer.State, Token>.CodeBlockAnalyzeDelegate asyncIncrementalAnalyzeManager) {return null;}
 
+	@Override
+	public List<Span> generateSpansForLine(LineTokenizeResult<CodeAnalyzer.State, Token> lineTokenizeResult) {return null;}
 
-    public static class State {
+	@Override
+	public CodeAnalyzer.State getInitialState() {return state;}
 
-	}
+	@Override
+	public boolean stateEquals(CodeAnalyzer.State s, CodeAnalyzer.State s1) {return s.equals(s1);}
+
+    public static class State {}
 }

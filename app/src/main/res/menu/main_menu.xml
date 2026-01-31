@@ -4,12 +4,12 @@
 	
     <item
         android:id="@+id/item_run"
-		android:showAsAction="always"
+		app:showAsAction="always"
 		android:icon="@drawable/ic_play"
         android:title="Run"/>
     <item
         android:id="@+id/item_navigation_mode"
-		android:showAsAction="ifRoom"
+		app:showAsAction="ifRoom"
 		android:icon="@drawable/ic_edit"
         android:title="NavMode"/>
     <item
