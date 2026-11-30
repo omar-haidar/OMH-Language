@@ -62,6 +62,7 @@ public class SchemeMaterial3 extends EditorColorScheme {
         int secondary = context != null ? MaterialColors.getColor(context, com.google.android.material.R.attr.colorSecondary, defaultSecondary) : defaultSecondary;
         int tertiary = context != null ? MaterialColors.getColor(context, com.google.android.material.R.attr.colorTertiary, defaultTertiary) : defaultTertiary;
         int surface = context != null ? MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurface, defaultSurface) : defaultSurface;
+        int surfaceContainer = context != null ? MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurfaceContainer, defaultSurface) : defaultSurface;
         int onSurface = context != null ? MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurface, defaultOnSurface) : defaultOnSurface;
         int surfaceVariant = context != null ? MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurfaceVariant, defaultSurfaceVariant) : defaultSurfaceVariant;
         int onSurfaceVariant = context != null ? MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, defaultOnSurfaceVariant) : defaultOnSurfaceVariant;
@@ -93,8 +94,8 @@ public class SchemeMaterial3 extends EditorColorScheme {
         setColor(OPERATOR, secondary);
 
         // Auto-completion Popup Window
-        setColor(COMPLETION_WND_BACKGROUND, surfaceVariant);
-        setColor(COMPLETION_WND_CORNER, primary);
+        setColor(COMPLETION_WND_BACKGROUND, surfaceContainer);
+        setColor(COMPLETION_WND_CORNER, surfaceContainer);
         setColor(COMPLETION_WND_ITEM_CURRENT, primaryContainer);
         setColor(COMPLETION_WND_TEXT_PRIMARY, onSurface);
         setColor(COMPLETION_WND_TEXT_SECONDARY, onSurfaceVariant);
