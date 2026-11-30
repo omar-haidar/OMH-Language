@@ -9,11 +9,12 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
-import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textview.MaterialTextView;
 
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
@@ -49,9 +50,11 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private SharedPreferences sp;
     private DiagnosticsContainer dc = new DiagnosticsContainer();
-    private BottomSheetBehavior<View> bottomSheetBehavior;
     private Handler mainHandler;
     private StringBuilder outputBuffer;
+    private BottomSheetDialog executionBottomSheetDialog;
+    private MaterialTextView txtOutput;
+    private android.widget.ScrollView outputScroll;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,50 +68,52 @@ public class MainActivity extends AppCompatActivity {
 
         initialize();
         initEditor();
-        setupBottomSheet();
+        setupBottomSheetDialog();
         setupRunAction();
-        setupBackPress();
     }
 
     private void initialize() {
         sp = getSharedPreferences("saved", 0);
     }
 
-    private void setupBottomSheet() {
-        View sheetView = binding.getRoot().findViewById(R.id.bottom_sheet_layout);
-        bottomSheetBehavior = BottomSheetBehavior.from(sheetView);
-        bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
+    private void setupBottomSheetDialog() {
+        executionBottomSheetDialog = new BottomSheetDialog(this);
+        View sheetView = getLayoutInflater().inflate(R.layout.layout_execution_bottom_sheet, binding.getRoot(), false);
+        executionBottomSheetDialog.setContentView(sheetView);
 
-        binding.bottomSheetExecution.btnCloseSheet.setOnClickListener(v -> bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN));
-        binding.bottomSheetExecution.btnClearOutput.setOnClickListener(v -> {
-            outputBuffer.setLength(0);
-            binding.bottomSheetExecution.txtOutput.setText(R.string.ready_to_run);
-        });
+        txtOutput = sheetView.findViewById(R.id.txt_output);
+        outputScroll = sheetView.findViewById(R.id.output_scroll);
+
+        MaterialButton btnClose = sheetView.findViewById(R.id.btn_close_sheet);
+        MaterialButton btnClear = sheetView.findViewById(R.id.btn_clear_output);
+
+        if (btnClose != null) {
+            btnClose.setOnClickListener(v -> executionBottomSheetDialog.dismiss());
+        }
+
+        if (btnClear != null) {
+            btnClear.setOnClickListener(v -> {
+                outputBuffer.setLength(0);
+                if (txtOutput != null) {
+                    txtOutput.setText(R.string.ready_to_run);
+                }
+            });
+        }
     }
 
     private void setupRunAction() {
-        View.OnClickListener runListener = v -> executeCode();
-        binding.fabRun.setOnClickListener(runListener);
-    }
-
-    private void setupBackPress() {
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                if (bottomSheetBehavior != null && bottomSheetBehavior.getState() != BottomSheetBehavior.STATE_HIDDEN) {
-                    bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
-                } else {
-                    setEnabled(false);
-                    getOnBackPressedDispatcher().onBackPressed();
-                }
-            }
-        });
+        binding.fabRun.setOnClickListener(v -> executeCode());
     }
 
     private void executeCode() {
         outputBuffer.setLength(0);
-        binding.bottomSheetExecution.txtOutput.setText("");
-        bottomSheetBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+        if (txtOutput != null) {
+            txtOutput.setText("");
+        }
+
+        if (executionBottomSheetDialog != null && !executionBottomSheetDialog.isShowing()) {
+            executionBottomSheetDialog.show();
+        }
 
         final String code = binding.editor.getText().toString();
 
@@ -141,7 +146,9 @@ public class MainActivity extends AppCompatActivity {
                                 byteBuffer.reset();
                                 mainHandler.post(() -> {
                                     outputBuffer.append(line);
-                                    binding.bottomSheetExecution.txtOutput.setText(outputBuffer.toString());
+                                    if (txtOutput != null) {
+                                        txtOutput.setText(outputBuffer.toString());
+                                    }
                                     scrollToBottom();
                                 });
                             } catch (UnsupportedEncodingException e) {
@@ -164,7 +171,9 @@ public class MainActivity extends AppCompatActivity {
                             mainHandler.post(() -> {
                                 String formattedError = "[ERROR] " + errorLine;
                                 outputBuffer.append(formattedError);
-                                binding.bottomSheetExecution.txtOutput.setText(outputBuffer.toString());
+                                if (txtOutput != null) {
+                                    txtOutput.setText(outputBuffer.toString());
+                                }
                                 scrollToBottom();
                             });
                         }
@@ -190,7 +199,9 @@ public class MainActivity extends AppCompatActivity {
             } catch (Exception e) {
                 mainHandler.post(() -> {
                     outputBuffer.append("[EXCEPTION] ").append(e.getMessage()).append("\n");
-                    binding.bottomSheetExecution.txtOutput.setText(outputBuffer.toString());
+                    if (txtOutput != null) {
+                        txtOutput.setText(outputBuffer.toString());
+                    }
                     scrollToBottom();
                 });
             } finally {
@@ -201,7 +212,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void scrollToBottom() {
-        binding.bottomSheetExecution.outputScroll.post(() -> binding.bottomSheetExecution.outputScroll.fullScroll(View.FOCUS_DOWN));
+        if (outputScroll != null) {
+            outputScroll.post(() -> outputScroll.fullScroll(View.FOCUS_DOWN));
+        }
     }
 
     private void initEditor() {

@@ -129,9 +129,4 @@
         android:text="@string/action_run"
         app:icon="@drawable/ic_play" />
 
-    <!-- Bottom Sheet Container -->
-    <include
-        android:id="@+id/bottom_sheet_execution"
-        layout="@layout/layout_execution_bottom_sheet" />
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
