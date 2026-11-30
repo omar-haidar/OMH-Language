@@ -7,10 +7,10 @@ android {
     namespace = "dev.omar.codeeditor"
     defaultConfig {
         applicationId = "dev.omar.codeeditor"
-        minSdkVersion  21
+        minSdkVersion  23
         targetSdkVersion 34
         versionCode = 49
-        versionName = "1.0"
+        versionName = "1.0.6-alpha"
     }
 
 
@@ -25,9 +25,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":language"))
-
-	implementation("androidx.core:core:1.13.1")
+    implementation(project(':lexer'))
+    implementation("androidx.core:core:1.13.1")
 	implementation("androidx.appcompat:appcompat:1.7.0")
 	implementation("com.google.android.material:material:1.12.0")
 
