@@ -9,4 +9,8 @@
     <string name="label_omh">OMH</string>
     <string name="action_run">Run</string>
     <string name="desc_run_code">Run Code</string>
+    <string name="execution_output_title">Execution Output</string>
+    <string name="desc_clear_output">Clear Output</string>
+    <string name="desc_close">Close</string>
+    <string name="ready_to_run">Ready to run...</string>
 </resources>
