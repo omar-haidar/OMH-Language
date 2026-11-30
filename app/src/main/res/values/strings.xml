@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CodeEditor</string>
+    <string name="menu_about">About</string>
+    <string name="about_title">About CodeEditor</string>
+    <string name="about_developer_label">Developer</string>
+    <string name="about_developer_name">Omar Haidar</string>
+    <string name="about_app_description">A feature-rich code editor and OMH language interpreter for Android.</string>
 </resources>
+

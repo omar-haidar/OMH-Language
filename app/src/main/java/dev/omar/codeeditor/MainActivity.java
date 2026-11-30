@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,7 +31,9 @@ import io.github.rosemoe.sora.event.SelectionChangeEvent;
 import io.github.rosemoe.sora.event.Unsubscribe;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticRegion;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticsContainer;
+import io.github.rosemoe.sora.widget.CodeEditor;
 import io.github.rosemoe.sora.widget.DirectAccessProps;
+import io.github.rosemoe.sora.widget.component.EditorCompletionAdapter;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -54,47 +58,41 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initEditor() {
+        final CodeEditor editor = binding.editor;
         DirectAccessProps props = binding.editor.getProps();
         props.indicatorWaveAmplitude = 4;
         props.indicatorWaveLength = 8;
         props.indicatorWaveWidth = 2;
-        binding.editor.setDiagnostics(dc);
-        binding.editor.setEditable(true);
-        binding.editor.setText(getCode());
-        binding.editor.setEditorLanguage(new OMHLanguage(binding.editor));
-        binding.editor.setColorScheme(ThemeUtils.getEditorScheme(this));
-        binding.editor.subscribeEvent(ContentChangeEvent.class, new EventReceiver<ContentChangeEvent>() {
-            @Override
-            public void onReceive(ContentChangeEvent event, Unsubscribe unsubscribe) {
+        editor.setDiagnostics(dc);
+        editor.setEditable(true);
+        editor.setText(getCode());
+        editor.setBlockLineEnabled(true);
+        editor.setPinLineNumber(true);
+        editor.setEditorLanguage(new OMHLanguage(binding.editor));
+        editor.setColorScheme(ThemeUtils.getEditorScheme(this));
+        editor.subscribeEvent(ContentChangeEvent.class, (event, unsubscribe) -> {
 
-                dc.reset();
-                ParseTree tree = OMHCompiler.compile(event.getEditor().getText().toString());
-                OMHAnalyzer analyzer = new OMHAnalyzer();
+            dc.reset();
+            ParseTree tree = OMHCompiler.compile(event.getEditor().getText().toString());
+            OMHAnalyzer analyzer = new OMHAnalyzer();
 
-                analyzer.setReporter(new OMHAnalyzer.DiagnosticReporter() {
-                    @Override
-                    public void report(Diagnostic d) {
-                        dc.addDiagnostic(new DiagnosticRegion(Math.max(0, d.startIndex), Math.max(5, d.endIndex + 1), DiagnosticRegion.SEVERITY_ERROR));
-                        binding.editor.setDiagnostics(dc);
-                    }
-                });
-                try {
-                    analyzer.visit(tree);
-                } catch (Exception e) {
+            analyzer.setReporter(d -> {
+                dc.addDiagnostic(new DiagnosticRegion(Math.max(0, d.startIndex), Math.max(5, d.endIndex + 1), DiagnosticRegion.SEVERITY_ERROR));
+                editor.setDiagnostics(dc);
+            });
+            try {
+                analyzer.visit(tree);
+            } catch (Exception e) {
 
-                }
             }
         });
-        binding.editor.subscribeEvent(SelectionChangeEvent.class, new EventReceiver<SelectionChangeEvent>() {
-            @Override
-            public void onReceive(SelectionChangeEvent event, Unsubscribe unsubscribe) {
-                String str = (event.getLeft().getLine() + 1) + ":" + event.getLeft().getColumn();
-                if (event.isSelected()) {
-                    str += " (" + (event.getRight().getLine() + 1) + ":" + event.getRight().getColumn() + ")";
-                }
-                binding.txtCursorInfo.setText(str);
-
+        editor.subscribeEvent(SelectionChangeEvent.class, (event, unsubscribe) -> {
+            String str = (event.getLeft().getLine() + 1) + ":" + event.getLeft().getColumn();
+            if (event.isSelected()) {
+                str += " (" + (event.getRight().getLine() + 1) + ":" + event.getRight().getColumn() + ")";
             }
+            binding.txtCursorInfo.setText(str);
+
         });
 
 
@@ -105,6 +103,7 @@ public class MainActivity extends AppCompatActivity {
         return code;
     }
 
+    @NonNull
     private String readCodeFromAssets() {
         AssetManager am = getAssets();
         try {
@@ -145,9 +144,20 @@ public class MainActivity extends AppCompatActivity {
         } else if (id == R.id.item_navigation_mode) {
             binding.editor.setEditable(!binding.editor.isEditable());
             item.setIcon(binding.editor.isEditable() ? R.drawable.ic_edit : R.drawable.ic_eye);
+        } else if (id == R.id.item_about) {
+            showAboutDialog();
         }
         return super.onOptionsItemSelected(item);
     }
+
+    private void showAboutDialog() {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.about_title)
+                .setMessage(getString(R.string.about_developer_label) + ": " + getString(R.string.about_developer_name) + "\n\n" + getString(R.string.about_app_description))
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
 
 
 }

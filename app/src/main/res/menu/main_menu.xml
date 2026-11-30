@@ -16,6 +16,10 @@
         android:id="@+id/item_reset"
 		android:icon="@drawable/ic_refresh"
         android:title="Reset Code"/>
-	
+    <item
+        android:id="@+id/item_about"
+		android:icon="@drawable/ic_info"
+        android:title="@string/menu_about"/>
 	
 </menu>
+
