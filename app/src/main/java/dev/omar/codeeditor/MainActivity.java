@@ -2,6 +2,7 @@ package dev.omar.codeeditor;
 
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
+import android.graphics.Paint;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -49,7 +50,11 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(binding.toolbar);
         initialize();
         initEditor();
+        setupFab();
+    }
 
+    private void setupFab() {
+        binding.fabRun.setOnClickListener(v -> RunActivity.run(MainActivity.this, binding.editor.getText().toString()));
     }
 
     private void initialize() {

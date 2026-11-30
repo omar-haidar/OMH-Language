@@ -6,5 +6,7 @@
     <string name="about_developer_label">Developer</string>
     <string name="about_developer_name">Omar Haidar</string>
     <string name="about_app_description">A feature-rich code editor and OMH language interpreter for Android.</string>
+    <string name="label_omh">OMH</string>
+    <string name="action_run">Run</string>
+    <string name="desc_run_code">Run Code</string>
 </resources>
-
