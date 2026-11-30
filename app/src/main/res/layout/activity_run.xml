@@ -23,12 +23,13 @@
 				android:layout_height="match_parent">
 
 				<TextView
-					android:textSize="18dp"
+					android:textSize="15sp"
+					android:fontFamily="monospace"
 					android:gravity="left"
+					android:textColor="?colorOnSurface"
 					android:layout_width="match_parent"
 					android:layout_height="match_parent"
-					android:id="@+id/editor"
-					android:textAppearance="?android:attr/textAppearanceLarge"/>
+					android:id="@+id/editor"/>
 
 			</LinearLayout>
 
@@ -37,4 +38,3 @@
 	</ScrollView>
 
 </LinearLayout>
-

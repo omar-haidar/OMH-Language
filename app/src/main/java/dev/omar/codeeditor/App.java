@@ -327,6 +327,7 @@ public class App extends Application {
         }
 
         @Override
+        @SuppressWarnings("deprecation")
         public void onBackPressed() {
             restart();
         }

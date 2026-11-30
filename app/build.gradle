@@ -1,39 +1,41 @@
-plugin: 'com.android.application'
+plugins{
+    id("com.android.application")
+}
 
 android {
-    compileSdkVersion 33
-    buildToolsVersion "33.0.3"
-
+    compileSdk = 36
+    namespace = "dev.omar.codeeditor"
     defaultConfig {
-        applicationId "dev.omar.codeeditor"
-        minSdkVersion 21
-        targetSdkVersion 33
-        versionCode 49
-        versionName "1.0"
+        applicationId = "dev.omar.codeeditor"
+        minSdkVersion  21
+        targetSdkVersion 34
+        versionCode = 49
+        versionName = "1.0"
     }
 
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
     }
 }
 
 dependencies {
-	implementation 'com.google.protobuf:protobuf-java:3.19.6'
+    implementation(project(":language"))
+
+	implementation("androidx.core:core:1.13.1")
+	implementation("androidx.appcompat:appcompat:1.7.0")
+	implementation("com.google.android.material:material:1.12.0")
+    implementation("com.google.protobuf:protobuf-java:3.19.6")
 	//Required for CodeEditor 0.17.0
-	implementation "org.jetbrains.kotlin:kotlin-stdlib:2.0.0"
-	
-	implementation 'com.android.support:appcompat-v7:24.0.0'
-	api project(':language')
-	//implementation 'de.jflex:jflex:1.9.1'
-	//implementation 'de.jflex:jflex-maven-plugin:1.9.1'
-	
-	implementation 'sora-editor:editor:0.17.0'
-	implementation 'org.antlr:antlr4-runtime:4.9.3'
-	//implementation 'io.github.rosemoe.sora-editor:editor:0.12.0'
-	implementation 'androidx.databinding:viewbinding:8.7.3'
+	implementation("org.jetbrains.kotlin:kotlin-stdlib:2.0.0")
+
+    implementation("io.github.Rosemoe.sora-editor:editor:0.17.0")
+
     implementation fileTree(dir: "libs", include: ["*.jar"])
 }
 

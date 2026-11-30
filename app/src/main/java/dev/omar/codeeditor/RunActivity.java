@@ -1,6 +1,5 @@
 package dev.omar.codeeditor;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,10 +16,12 @@ import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
 import dev.omar.codeeditor.interpreter.OMHInterpreter;
 import dev.omar.codeeditor.interpreter.OMHAnalyzer;
+import androidx.appcompat.app.AppCompatActivity;
+import android.view.MenuItem;
 import dev.omar.codeeditor.interpreter.diagnostic.Diagnostic;
 import java.io.UnsupportedEncodingException;
 
-public class RunActivity extends Activity {
+public class RunActivity extends AppCompatActivity {
 
     public static final String TAG = "RunActivity";
     private ActivityRunBinding binding;
@@ -34,6 +35,11 @@ public class RunActivity extends Activity {
         super.onCreate(savedInstanceState);
         binding = ActivityRunBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Output");
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         mainHandler = new Handler(Looper.getMainLooper());
         outputBuffer = new StringBuilder();
@@ -156,6 +162,15 @@ public class RunActivity extends Activity {
     
 
     
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
 
     public static void run(Context context, String code) {
         Intent intent = new Intent(context, RunActivity.class);

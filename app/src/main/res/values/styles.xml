@@ -1,21 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-	<attr name="colorSurface" format="reference|color"/>
-	<attr name="colorOnSurface" format="reference|color"/>
-	<attr name="colorSurfaceVariant" format="reference|color"/>
-		
-	<attr name="colorSecondary" format="reference|color"/>
-		
-    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-		<item name="colorSurface">#FFFDFBFF</item>
-		<item name="colorOnSurface">#FF1A1C1E</item>
-		<item name="colorSurfaceVariant">#FFE0E2EC</item>
-		<item name="colorSecondary">#FF555F71</item>
-		
-        <item name="colorPrimary">#303030</item>
-        <item name="colorPrimaryDark">#303030</item>
-        <item name="colorAccent">#FF447DC8</item>
-        <item name="android:navigationBarColor">?colorSurface</item>
-		<item name="android:windowBackground">?colorSurface</item>
-	</style>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_theme_light_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_light_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/md_theme_light_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/md_theme_light_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md_theme_light_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_light_onTertiaryContainer</item>
+        <item name="colorError">@color/md_theme_light_error</item>
+        <item name="colorOnError">@color/md_theme_light_onError</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer</item>
+        <item name="android:colorBackground">@color/md_theme_light_background</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground</item>
+        <item name="colorSurface">@color/md_theme_light_surface</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface</item>
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant</item>
+        <item name="colorOutline">@color/md_theme_light_outline</item>
+        <item name="colorOutlineVariant">@color/md_theme_light_outlineVariant</item>
+        <item name="android:windowBackground">@color/md_theme_light_background</item>
+        <item name="android:statusBarColor">@color/md_theme_light_surface</item>
+        <item name="android:navigationBarColor">@color/md_theme_light_surface</item>
+        <item name="android:fontFamily">@font/josefin_sans</item>
+        <item name="fontFamily">@font/josefin_sans</item>
+        <item name="android:windowLightStatusBar" tools:ignore="NewApi">?isLightTheme</item>
+        <item name="android:windowLightNavigationBar" tools:ignore="NewApi">?isLightTheme</item>
+    </style>
 </resources>
