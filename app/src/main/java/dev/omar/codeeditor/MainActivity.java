@@ -9,6 +9,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -66,6 +67,7 @@ public class MainActivity extends AppCompatActivity {
         initEditor();
         setupBottomSheet();
         setupRunAction();
+        setupBackPress();
     }
 
     private void initialize() {
@@ -87,6 +89,20 @@ public class MainActivity extends AppCompatActivity {
     private void setupRunAction() {
         View.OnClickListener runListener = v -> executeCode();
         binding.fabRun.setOnClickListener(runListener);
+    }
+
+    private void setupBackPress() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (bottomSheetBehavior != null && bottomSheetBehavior.getState() != BottomSheetBehavior.STATE_HIDDEN) {
+                    bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
     }
 
     private void executeCode() {
@@ -273,15 +289,6 @@ public class MainActivity extends AppCompatActivity {
             showAboutDialog();
         }
         return super.onOptionsItemSelected(item);
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (bottomSheetBehavior != null && bottomSheetBehavior.getState() != BottomSheetBehavior.STATE_HIDDEN) {
-            bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
-        } else {
-            super.onBackPressed();
-        }
     }
 
     private void showAboutDialog() {
