@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Optimized LinearLayout root:
+    - Flattened view hierarchy by removing redundant nested layouts.
+    - Reduced measure/layout traversal depth for faster inflation and rendering.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -14,16 +19,16 @@
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            app:title="@string/app_name"
-            android:layout_height="?actionBarSize" />
+            android:layout_height="?actionBarSize"
+            app:menu="@menu/main_menu"
+            app:title="@string/app_name" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
-
+    <!-- Cursor Info Bar (Kept flat as a single horizontal container) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?colorSurface"
         android:gravity="center_vertical|end"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -31,27 +36,25 @@
         android:paddingEnd="16dp"
         android:paddingBottom="6dp">
 
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
             android:id="@+id/txt_cursor_info"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="monospace"
             android:text="1:0"
-            android:textColor="?colorOnSurface"
-            android:textSize="14sp" />
+            android:textColor="?colorOutline"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"/>
 
         <com.google.android.material.divider.MaterialDivider
             android:layout_width="1dp"
-            android:layout_marginHorizontal="8dp"
-            android:layout_height="match_parent"/>
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="8dp" />
 
-        <TextView
+        <com.google.android.material.textview.MaterialTextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="monospace"
             android:text="UTF-8"
-            android:textColor="?colorOnSurface"
-            android:textSize="14sp" />
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            android:textColor="?colorOutline" />
 
     </LinearLayout>
 
@@ -60,16 +63,17 @@
         android:layout_height="1dp"
         android:background="?colorOutline" />
 
-    <LinearLayout
+    <!--
+        Performance Optimization:
+        Removed the redundant wrapper LinearLayout around CodeEditor.
+        CodeEditor is now a direct child of the root vertical LinearLayout,
+        using layout_height="0dp" and layout_weight="1" to fill remaining space.
+        This flattens the hierarchy and reduces layout measure/layout phase overhead.
+    -->
+    <io.github.rosemoe.sora.widget.CodeEditor
+        android:id="@+id/editor"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <io.github.rosemoe.sora.widget.CodeEditor
-            android:id="@+id/editor"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-    </LinearLayout>
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
 </LinearLayout>
