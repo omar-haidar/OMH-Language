@@ -1,9 +1,12 @@
-package dev.omar.codeeditor.utils;
+package dev.omar.codeeditor.editor.scheme;
 
 import android.content.Context;
 import android.content.res.Configuration;
 import com.google.android.material.color.MaterialColors;
 import io.github.rosemoe.sora.widget.schemes.EditorColorScheme;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Material 3 (M3) ColorScheme for Sora CodeEditor.
@@ -11,7 +14,12 @@ import io.github.rosemoe.sora.widget.schemes.EditorColorScheme;
  */
 public class SchemeMaterial3 extends EditorColorScheme {
 
+    public static final int COLOR_HEX_DEFAULT = 256;
+
     private final Context context;
+    private final Map<Integer, Integer> customColorMap = new HashMap<>();
+    private final Map<Integer, Integer> customBgColorMap = new HashMap<>();
+    private int nextCustomColorId = 257;
 
     public SchemeMaterial3() {
         this(null, true);
@@ -35,6 +43,38 @@ public class SchemeMaterial3 extends EditorColorScheme {
         if (context == null) return true;
         int nightMode = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         return nightMode == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    public synchronized int[] getOrCreateHexColorIds(int argbColor) {
+        int fgId = COLOR_HEX_DEFAULT;
+        int bgId = 0;
+
+        for (Map.Entry<Integer, Integer> entry : customColorMap.entrySet()) {
+            if (entry.getValue() == argbColor) {
+                fgId = entry.getKey();
+                break;
+            }
+        }
+        if (fgId == COLOR_HEX_DEFAULT && nextCustomColorId < 1000) {
+            fgId = nextCustomColorId++;
+            customColorMap.put(fgId, argbColor);
+            setColor(fgId, argbColor);
+        }
+
+        int bgArgb = (argbColor & 0x00ffffff) | 0x26000000; // 15% opacity translucent color badge background
+        for (Map.Entry<Integer, Integer> entry : customBgColorMap.entrySet()) {
+            if (entry.getValue() == bgArgb) {
+                bgId = entry.getKey();
+                break;
+            }
+        }
+        if (bgId == 0 && nextCustomColorId < 1000) {
+            bgId = nextCustomColorId++;
+            customBgColorMap.put(bgId, bgArgb);
+            setColor(bgId, bgArgb);
+        }
+
+        return new int[]{fgId, bgId};
     }
 
     @Override
@@ -92,6 +132,10 @@ public class SchemeMaterial3 extends EditorColorScheme {
         setColor(FUNCTION_NAME, secondary);
         setColor(COMMENT, outline);
         setColor(OPERATOR, secondary);
+
+        // Hex color fallback token highlight
+        int hexFallbackColor = isDark ? 0xffffb74d : 0xfff57c00;
+        setColor(COLOR_HEX_DEFAULT, hexFallbackColor);
 
         // Auto-completion Popup Window
         setColor(COMPLETION_WND_BACKGROUND, surfaceContainer);

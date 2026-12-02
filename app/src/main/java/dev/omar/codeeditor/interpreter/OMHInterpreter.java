@@ -1,12 +1,28 @@
 package dev.omar.codeeditor.interpreter;
 
-
-import omh.lang.lexer.*; // استيراد الكلاسات المولدة من ANTLR
+import omh.lang.lexer.*;
 import java.util.HashMap;
 import java.util.Map;
-import omh.lang.lexer.OMHParser.PrintMoj3sStmtContext;
 
 public class OMHInterpreter extends OMHBaseVisitor<Object> {
+
+    public interface OutputListener {
+        void onOutput(String output);
+    }
+
+    private OutputListener outputListener;
+
+    public void setOutputListener(OutputListener listener) {
+        this.outputListener = listener;
+    }
+
+    private void print(String text) {
+        if (outputListener != null) {
+            outputListener.onOutput(text);
+        } else {
+            System.out.println(text);
+        }
+    }
 
     // ذاكرة لتخزين قيم المتغيرات: Map<VariableName, Value>
     private final Map<String, Object> memory = new HashMap<>();
@@ -65,20 +81,42 @@ public class OMHInterpreter extends OMHBaseVisitor<Object> {
         Object value = visit(ctx.expression());
         // إزالة علامات التنصيص إذا كان نصاً
         if (value instanceof String) {
-			System.out.println(value.toString().replace("\"", ""));
+            print(value.toString().replace("\"", ""));
         } else {
-			System.out.println(value);
+            print(String.valueOf(value));
         }
         return null;
     }
 
-	@Override
-	public Object visitPrintMoj3sStmt(OMHParser.PrintMoj3sStmtContext ctx) {
-		System.out.println("تحية خاصة للسيد مجعص");
-		return null;
-	}
-	
-	
+    @Override
+    public Object visitPrintMoj3sStmt(OMHParser.PrintMoj3sStmtContext ctx) {
+        print("تحية خاصة للسيد مجعص");
+        return null;
+    }
+
+    @Override
+    public Object visitFunctionDecl(OMHParser.FunctionDeclContext ctx) {
+        return null;
+    }
+
+    @Override
+    public Object visitFunctionCallExpr(OMHParser.FunctionCallExprContext ctx) {
+        if (ctx.ID() != null) {
+            String funcName = ctx.ID().getText();
+            if ("println".equals(funcName)) {
+                if (ctx.argumentList() != null && !ctx.argumentList().expression().isEmpty()) {
+                    Object val = visit(ctx.argumentList().expression(0));
+                    String text = (val instanceof String) ? val.toString().replace("\"", "") : String.valueOf(val);
+                    print(text);
+                } else {
+                    print("");
+                }
+            } else if ("printMoj3s".equals(funcName)) {
+                print("تحية خاصة للسيد مجعص");
+            }
+        }
+        return null;
+    }
 
     /**
      * استرجاع قيمة متغير
@@ -116,7 +154,7 @@ public class OMHInterpreter extends OMHBaseVisitor<Object> {
         return ctx.STRING().getText();
     }
 
-	/**
+    /**
      * التعامل مع البوليان
      */
     @Override
@@ -174,4 +212,3 @@ public class OMHInterpreter extends OMHBaseVisitor<Object> {
         return visit(ctx.expression());
     }
 }
-

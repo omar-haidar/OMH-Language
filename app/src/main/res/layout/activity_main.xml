@@ -46,10 +46,25 @@
             app:strokeColor="?attr/colorOutlineVariant"
             app:strokeWidth="1dp">
 
-            <io.github.rosemoe.sora.widget.CodeEditor
-                android:id="@+id/editor"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <dev.omar.codeeditor.editor.BreakpointGutterView
+                    android:id="@+id/gutter_view"
+                    android:layout_width="36dp"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:background="?attr/colorSurfaceContainerLow" />
+
+                <io.github.rosemoe.sora.widget.CodeEditor
+                    android:id="@+id/editor"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+            </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 

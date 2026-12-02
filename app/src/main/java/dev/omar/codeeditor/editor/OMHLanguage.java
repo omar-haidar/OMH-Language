@@ -1,5 +1,6 @@
 package dev.omar.codeeditor.editor;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Bundle;
 
@@ -18,15 +19,13 @@ import io.github.rosemoe.sora.widget.CodeEditor;
 
 public class OMHLanguage extends EmptyLanguage {
 
-    private CodeEditor editor;
-
-    private CodeAnalyzer codeAnalyzer = new CodeAnalyzer();
-
+    private final CodeEditor editor;
+    private final CodeAnalyzer codeAnalyzer;
 
     public OMHLanguage(CodeEditor editor) {
         this.editor = editor;
+        this.codeAnalyzer = new CodeAnalyzer(editor);
     }
-
 
     @Override
     public AnalyzeManager getAnalyzeManager() {
@@ -34,6 +33,7 @@ public class OMHLanguage extends EmptyLanguage {
     }
 
     @Override
+    @SuppressLint("ThreadConstraint")
     public void requireAutoComplete(ContentReference content, CharPosition position, CompletionPublisher publisher, Bundle extraArguments) {
         String prefix = CompletionHelper.computePrefix(content, position,
                 p -> Character.isJavaIdentifierPart(p));
@@ -52,6 +52,4 @@ public class OMHLanguage extends EmptyLanguage {
         }
 
     }
-
-
 }
