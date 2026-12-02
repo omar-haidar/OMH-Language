@@ -73,9 +73,9 @@ public class OMHAnalyzer extends OMHBaseVisitor<Object> {
 	// --- تحليل التعريفات والإسناد المعدل ---
 
     @Override
-    public Object visitDeclStmt(OMHParser.DeclStmtContext ctx) {
-        if (ctx.varDecl() != null) {
-            OMHParser.VarDeclContext varCtx = ctx.varDecl();
+    public Object visitVarDecl(OMHParser.VarDeclContext ctx) {
+        if (ctx != null) {
+            OMHParser.VarDeclContext varCtx = ctx;
 
             String id = varCtx.ID().getSymbol().getText();
             String declaredType = varCtx.type().getStart().getText();

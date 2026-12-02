@@ -19,20 +19,15 @@ public class OMHInterpreter extends OMHBaseVisitor<Object> {
      * Syntax: (var/val)? ID : type = expr
      */
     @Override
-    public Object visitDeclStmt(OMHParser.DeclStmtContext ctx) {
-        String id = ctx.varDecl().ID().getText();
-        Object value = visit(ctx.varDecl().expression());
+    public Object visitVarDecl(OMHParser.VarDeclContext ctx) {
+        String id = ctx.ID().getText();
+        Object value = ctx.expression() != null ? visit(ctx.expression()) : null;
 
-        // تحديد هل هو ثابت أم متغير
-        // إذا كان 'val' موجوداً فهو ثابت، وإلا فهو متغير (var هو الافتراضي)
-        boolean isImmutable = ctx.varDecl().kind != null && ctx.varDecl().kind.getType() == OMHParser.VAL;
+        boolean isImmutable = ctx.kind != null && ctx.kind.getType() == OMHParser.VAL;
 
         if (memory.containsKey(id)) {
             throw new RuntimeException("Error: Variable '" + id + "' is already defined.");
         }
-
-        // هنا يمكن إضافة تحقق من النوع (Type Checking) بناءً على ctx.type()
-        // سأتجاوزه للتبسيط، لكن يمكننا إضافته إذا أردت.
 
         memory.put(id, value);
         immutableVars.put(id, isImmutable);
@@ -175,7 +170,7 @@ public class OMHInterpreter extends OMHBaseVisitor<Object> {
      * الأقواس (Grouping)
      */
     @Override
-    public Object visitParenthesesExpr(OMHParser.ParenthesesExprContext ctx) {
+    public Object visitParenExpr(OMHParser.ParenExprContext ctx) {
         return visit(ctx.expression());
     }
 }
