@@ -1,19 +1,48 @@
 # OMH Language & CodeEditor
 
-A feature-rich Android Code Editor application for the **OMH Custom Programming Language**, built with **Rosemoe Sora-Editor**, **ANTLR4**, and **Material Design 3**.
-
-> [!NOTE]
-> **Learning & Tutorial Project**: This project is designed for learning, educational, and tutorial purposes.
+> **Author**: Omar Haidar  
+> **App**: OMH Custom Language Android IDE & CodeEditor  
+> **Powered by**: Rosemoe Sora-Editor (`v0.23.6`), ANTLR4, & Material Design 3
 
 ---
 
-## 🚀 Features
+## 💡 About OMH Language
+
+**OMH** is a lightweight, statically-typed custom programming language designed for Android. It provides a rich set of features including explicit variable mutability (`var` vs `val`), strong type checking (`int`, `double`, `string`, `bool`), arithmetic expressions with operator precedence, and built-in diagnostic error reporting.
+
+### Quick Code Preview (OMH Syntax)
+```omh
+// ==========================================
+// OMH Programming Language - Quick Tutorial
+// Author: Omar Haidar
+// ==========================================
+
+// 1. Variable Declarations (var = mutable, val = immutable)
+var score:int = 100
+var username:string = "OmarHaidar"
+val pi:double = 3.14159
+val isEnabled:bool = true
+
+// 2. Arithmetic & Expressions
+var bonus:int = 50
+var totalScore:double = ((score + bonus) / pi)
+
+// 3. Built-in Functions & Output
+println("=== OMH Execution Output ===")
+println(username)
+println(totalScore)
+printMoj3s()
+```
+
+---
+
+## 🚀 App Features
 
 - **Material 3 UI**: Full Material Design 3 styling generated from seed color `#3860AF`, featuring light and dark themes, custom toolbar, and refined typography.
-- **Advanced Code Editor**: Powered by `sora-editor` with custom tokenizers, real-time syntax highlighting, line numbers, active line indicators, and auto-completion.
+- **Advanced Code Editor**: Powered by `sora-editor` with custom tokenizers, real-time syntax highlighting, line numbers, active line indicators, diagnostics tooltips, and robust Java-like auto-completion.
 - **ANTLR4 Language Parser**: Custom grammar with ANTLR4-generated lexer, parser, and AST visitor framework.
-- **Static Analyzer & Diagnostics**: Live error detection with wave indicator regions mapped directly onto the code editor canvas.
-- **Auto-Completion Engine**: Intelligent context-aware autocompletion for keywords (`var`, `val`, `int`, `double`, `string`, `bool`) and scope-bound variable identifiers.
+- **Static Analyzer & Diagnostics**: Live error detection with wave indicator regions mapped directly onto the code editor canvas and interactive error popups.
+- **Auto-Completion Engine**: Intelligent context-aware autocompletion for keywords (`var`, `val`, `int`, `double`, `string`, `bool`, `true`, `false`) and scope-bound variable identifiers.
 - **Execution Sandbox**: Dedicated output console (`RunActivity`) that captures stdout/stderr output from the `OMHInterpreter` runtime.
 
 ---
@@ -32,42 +61,12 @@ OMH-Language/
 │       ├── MainActivity.java
 │       └── RunActivity.java
 │
-└── language/             # OMH Language Core Library module
+└── lexer/                # OMH Language Core ANTLR4 Library module
     └── src/main/java/omh/lang/lexer/
         ├── OMHLexer.java     # Generated ANTLR4 Lexer
         ├── OMHParser.java    # Generated ANTLR4 Parser & AST Nodes
         ├── OMHVisitor.java   # AST Visitor Interface
         └── OMHBaseVisitor.java
-```
-
----
-
-## 📝 OMH Language Syntax Overview
-
-OMH is a clean, statically typed scripting language:
-
-### Variable Declarations
-```omh
-# Mutable variable declaration
-var x:int = 1
-var name:string = "OMH Language"
-
-# Immutable constant declaration
-val checked:bool = true
-val pi:double = 3.14159
-```
-
-### Arithmetic & Expressions
-```omh
-var a:int = 10
-var b:int = 20
-result:double = ((a + b) / 2)
-```
-
-### Built-in Output Functions
-```omh
-println(result)
-printMoj3s()
 ```
 
 ---
@@ -84,7 +83,7 @@ The editor supports customizable theme color schemes:
 
 ### Requirements
 - **JDK**: Version 17 or higher
-- **Android SDK**: `compileSdk = 36`, `minSdkVersion = 21`, `targetSdkVersion = 34`
+- **Android SDK**: `compileSdk = 36`, `minSdkVersion = 23`, `targetSdkVersion = 34`
 - **Gradle**: 8.x / 9.x
 
 ### Build Commands
@@ -92,12 +91,12 @@ The editor supports customizable theme color schemes:
 # Compile Debug APK
 ./gradlew :app:assembleDebug
 
-# Run unit / integration tasks
+# Run Java compilation checks
 ./gradlew :app:compileDebugJavaWithJavac
 ```
 
 ---
 
-## 📄 License
-Created by **OMAR HAIDAR**.
-Distributed under project licenses.
+## 📄 License & Credits
+Created by **Omar Haidar**.  
+Educational and tutorial project distributed under open source terms.

@@ -1,14 +1,20 @@
-#Simple programming language by omar haidar
-#Author : OMAR HAIDAR
-#Repository : https://github.com/omar-haidar/OMH-Language
+// ==========================================
+// OMH Programming Language - Quick Tutorial
+// Author: Omar Haidar
+// ==========================================
 
-#var
-var x:int=1
-var y:int=2
-#val
-val checked:bool=true
-val z:double=3
-#print
-result:double= ((x + y)/z)
-println(result)
+// 1. Variable Declarations (var = mutable, val = immutable)
+var score:int = 100
+var username:string = "OmarHaidar"
+val pi:double = 3.14159
+val isEnabled:bool = true
+
+// 2. Arithmetic & Expressions
+var bonus:int = 50
+var totalScore:double = ((score + bonus) / pi)
+
+// 3. Built-in Functions & Output
+println("=== OMH Execution Output ===")
+println(username)
+println(totalScore)
 printMoj3s()

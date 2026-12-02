@@ -37,16 +37,15 @@ public class OMHLanguage extends EmptyLanguage {
 
 	@Override
 	public void requireAutoComplete(ContentReference content, CharPosition position, CompletionPublisher publisher, Bundle extraArguments) {
-		String prefix = CompletionHelper.computePrefix(content, position, 
-		new CompletionHelper.PrefixChecker(){
-				@Override
-				public boolean check(char p) {
-					return Character.isJavaIdentifierPart(p);
-				}
-			});
+		String prefix = CompletionHelper.computePrefix(content, position,
+                p -> Character.isJavaIdentifierPart(p));
 		final Context context = editor.getContext();
-		ParseTree tree = OMHCompiler.compile(content.getReference().toString());
-		CompletionEngine.get().complete(context,tree,position,prefix,publisher);
+		ParseTree tree = null;
+		try {
+			tree = OMHCompiler.compile(content.getReference().toString());
+		} catch (Exception ignored) {
+		}
+		CompletionEngine.get().complete(context, tree, position, prefix, publisher);
 	}
 
 

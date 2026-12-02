@@ -1,5 +1,7 @@
 package dev.omar.codeeditor.editor;
 
+import androidx.annotation.NonNull;
+
 import dev.omar.codeeditor.editor.CodeAnalyzer;
 import io.github.rosemoe.sora.lang.analysis.AsyncIncrementalAnalyzeManager;
 import io.github.rosemoe.sora.lang.analysis.IncrementalAnalyzeManager;
@@ -20,7 +22,7 @@ public class CodeAnalyzer extends AsyncIncrementalAnalyzeManager<CodeAnalyzer.St
 	private State state = new State();
 	
 	@Override
-	public IncrementalAnalyzeManager.LineTokenizeResult<CodeAnalyzer.State, Token> tokenizeLine(CharSequence lineContent, CodeAnalyzer.State state, int lineIndex) {
+	public IncrementalAnalyzeManager.LineTokenizeResult<CodeAnalyzer.State, Token> tokenizeLine(@NonNull CharSequence lineContent, CodeAnalyzer.State state, int lineIndex) {
 		List<Span> spans = new ArrayList<>();
 		spans.add(Span.obtain(0, TextStyle.makeStyle(EditorColorScheme.COMMENT)));
 		List<Token> tokens = new ArrayList<>();
@@ -88,7 +90,7 @@ public class CodeAnalyzer extends AsyncIncrementalAnalyzeManager<CodeAnalyzer.St
 	public CodeAnalyzer.State getInitialState() {return state;}
 
 	@Override
-	public boolean stateEquals(CodeAnalyzer.State s, CodeAnalyzer.State s1) {return s.equals(s1);}
+	public boolean stateEquals(@NonNull CodeAnalyzer.State s, CodeAnalyzer.State s1) {return s.equals(s1);}
 
     public static class State {}
 }

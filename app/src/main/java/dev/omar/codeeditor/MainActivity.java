@@ -38,6 +38,7 @@ import dev.omar.codeeditor.interpreter.diagnostic.Diagnostic;
 import dev.omar.codeeditor.utils.ThemeUtils;
 import io.github.rosemoe.sora.event.ContentChangeEvent;
 import io.github.rosemoe.sora.event.SelectionChangeEvent;
+import io.github.rosemoe.sora.lang.diagnostic.DiagnosticDetail;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticRegion;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticsContainer;
 import io.github.rosemoe.sora.widget.CodeEditor;
@@ -236,7 +237,13 @@ public class MainActivity extends AppCompatActivity {
             OMHAnalyzer analyzer = new OMHAnalyzer();
 
             analyzer.setReporter(d -> {
-                dc.addDiagnostic(new DiagnosticRegion(Math.max(0, d.startIndex), Math.max(5, d.endIndex + 1), DiagnosticRegion.SEVERITY_ERROR));
+                DiagnosticRegion region = new DiagnosticRegion(
+                    Math.max(0, d.startIndex),
+                    Math.max(5, d.endIndex + 1),
+                    DiagnosticRegion.SEVERITY_ERROR
+                );
+                region.detail = new DiagnosticDetail(d.message, null, null, null);
+                dc.addDiagnostic(region);
                 editor.setDiagnostics(dc);
             });
             try {
