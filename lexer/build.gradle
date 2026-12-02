@@ -1,6 +1,7 @@
 plugins {
     id("com.android.library")
 }
+
 android {
     compileSdk = 36
 	
@@ -17,9 +18,39 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    sourceSets {
+        main {
+            java.srcDirs += 'src/main/gen'
+        }
+    }
+}
+
+configurations {
+    antlr
 }
 
 dependencies {
-	api("org.antlr:antlr4-runtime:4.9.3")
+    api("org.antlr:antlr4-runtime:4.9.3")
+    antlr("org.antlr:antlr4:4.9.3")
     api(fileTree(dir: 'libs', include: ['*.jar']))
 }
+
+tasks.register("generateGrammarSource", JavaExec) {
+    classpath = configurations.antlr
+    mainClass = 'org.antlr.v4.Tool'
+    def outputDir = file("src/main/gen/omh/lang/lexer")
+    args = [
+        '-o', outputDir.absolutePath,
+        '-visitor',
+        '-no-listener',
+        '-package', 'omh.lang.lexer',
+        file("src/main/antlr/omh/lang/lexer/OMH.g4").absolutePath
+    ]
+    doFirst {
+        outputDir.mkdirs()
+    }
+}
+
+preBuild.dependsOn(generateGrammarSource)
+
